@@ -1,0 +1,142 @@
+/* 1. SETUP & VARIABLES */
+:root {
+    --primary-brown: #ec650a;    /* Dark Coffee */
+    --accent-gold: #c6a664;      /* Latte Gold */
+    --bg-cream: #faf7f2;         /* Soft Background */
+    --white: #ffffff;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--primary-brown);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* 2. NAVIGATION */
+.navbar {
+    background-color: var(--primary-brown) !important;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    letter-spacing: 2px;
+}
+
+/* 3. HERO SECTION */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=1478') no-repeat center center/cover;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 4. THE MENU BOXES (THE HOVER LOGIC) */
+.menu-item {
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+    
+    /* This makes the box hover smooth */
+    transition: var(--transition-smooth); 
+    height: 100%; /* Ensures all boxes in a row are same height */
+}
+
+/* EFFECT: When you hover over the box */
+.menu-item:hover {
+    transform: translateY(-12px); /* Lifts the whole box */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+    border-color: var(--accent-gold);
+}
+
+/* Image Wrapper to force same height/width */
+.img-wrapper {
+    width: 100%;
+    height: 280px; /* Fixed height for all images */
+    overflow: hidden;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents stretching */
+    transition: var(--transition-smooth);
+}
+
+/* Optional: Slight image zoom when the box is hovered */
+.menu-item:hover .img-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Text area inside the box */
+.menu-text {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.menu-text h5 {
+    color: var(--primary-brown);
+    margin-bottom: 0.5rem;
+}
+
+.price-tag {
+    color: var(--accent-gold);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* 5. FOOTER */
+footer {
+    background-color: #1a1a1a !important;
+    color: #d1d1d1;
+}
+
+#greeting {
+    color: var(--accent-gold);
+    font-style: italic;
+}
+
+/* 6. RESPONSIVE DESIGN (MEDIA QUERIES) */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .img-wrapper {
+        height: 220px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 60vh;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+
+    .img-wrapper {
+        height: 250px; /* Larger image for single-column mobile view */
+    }
+
+    .menu-item:hover {
+        transform: translateY(-5px); /* Less lift on mobile to avoid jumping */
+    }
+}
